@@ -13,11 +13,17 @@ After running the program for the first time, I observed the terminal reports th
 
 **Reported Failures**
 > engine::tests::bad_policy
+>
 > engine::tests::budget_wait
+> 
 > engine::tests::gap
+> 
 > engine::tests::wake
+> 
 > tests::cpu_budget_limits_expensive_tasks
+> 
 > tests::producer_follows_a_scheduled_arrival_time
+> 
 > tests::workers_accept_tasks_when_arrivals_are_slower_than_processing
 
 ### 0.2 Is there a problem?
