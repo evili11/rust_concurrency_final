@@ -49,7 +49,7 @@ The CLIENT.md establishes the following workload and work limitations:
 
 This information, aside from their clearly stated values, help us extrapolate certain constraints limits not further stated. For example because we have a budget of 100 units and a CPU job costs 35 units, only two CPU jobs maximum can be queued at a given time because a third CPU job would exceed the budget of 100 units with 3 CPU jobs totaling 105 units. Some other constraints also include not editing certain files including src/client and src/main.rs as per the client's request to not change the workload and limits. Another limitation of editing allows changes to be made to only src/solution.rs and src/tests.rs as per CLIENT.md.
 
-# 2 Engage with the Problem
+# 2 Engagement
 // Turn your interpretations into a Rust program while you iterate between planning and trying. Reach the point of getting stuck noting what you can and cannot yet do.
 
 ### 2.1 Planning Phase
@@ -145,7 +145,7 @@ Jobs can start and finish in a different order than they were dispatched.
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_1/analytics/tasks.png)
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_1/analytics/workers.png)
 
-## Iteration 1 Test TXT Summary
+## Iteration 1 Test TXT Summary (Pass All Tests)
 Run: iteration_1
 Chart reference limits: 8 workers; budget 100
 Completed task records: 1000; monitor samples: 1953
@@ -205,7 +205,7 @@ Jobs can start and finish in a different order than they were dispatched.
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_2/analytics/tasks.png)
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_2/analytics/workers.png)
 
-## Iteration 2 Test TXT Summary
+## Iteration 2 Test TXT Summary (Improve Scheduling)
 Run: iteration_2
 Chart reference limits: 8 workers; budget 100
 Completed task records: 1000; monitor samples: 433
@@ -265,7 +265,7 @@ Jobs can start and finish in a different order than they were dispatched.
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_3/analytics/tasks.png)
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_3/analytics/workers.png)
 
-## Iteration 3 Test TXT Summary
+## Iteration 3 Test TXT Summary (Further Optimization)
 Run: iteration_3
 Chart reference limits: 8 workers; budget 100
 Completed task records: 1000; monitor samples: 402
@@ -319,7 +319,7 @@ Monitor peaks are sampled and may miss short-lived peaks. Step lines connect sna
 Io and Cpu are scheduling classes; both perform CPU work.
 Jobs can start and finish in a different order than they were dispatched.
 
-# 3 Share with Two Peers
+# 3 Discourse
 // Share how you put together steps 1 and 2 including incomplete work with two or three classmates receiving their accounts of their own process. 
 
 ### 3.1 Classmate 1: Thomas Rendon
@@ -425,5 +425,7 @@ The results: Baseline: 211.193 seconds Solution: 211.181 seconds Time saved: 0.0
 
 The results show that the current solution is barely any faster than the baseline.
 
-# 4 Reflect on what Changed
+# 4 Reflections
 // Connect the uncertainties and stuck points to the information you encountered along the way. Describe the the connection that helped, such as a classmate's account. 
+
+Overall this problem was satisfying to work on due to the given code and resources provided that provide convenience whether it be for instant test results or generating various charts and graphs that provide visuals a terminal output generally do not provide. Due to having these features readily available, my plan was to design each iteration around a core upgrade so that in theory each iteration would have a visual to accompany that would almost exaggerate the improvements so that they are visually distinct. One realization was that the random workloads may or may not obfuscate these visual results and one way to mitigate that would be to take many test runs so that any statistical outliers as a result of the randomness can get averages out. Pedro explains how small mistakes can snowball, such as holding a lock longer than necessary, can have a major impact on performance and how just because a program's test returns pass does not mean that the program is working correctly because some issues may only appear under certain conditions and adding tests helped him identify those less obvious problems. All our work flows were similar enough where we focus on similar categorical upgrades on each iteration and Thomas also had the same one as I where the focus was improving the scheduling. Thanks to my classmates, I was able to successfully avoid some of the pitfalls they mentioned and warned about and also learn the distinction between fixing bugs and improving performance.
