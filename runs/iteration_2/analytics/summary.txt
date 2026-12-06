@@ -1,0 +1,52 @@
+Run: iteration_2
+Chart reference limits: 8 workers; budget 100
+Completed task records: 1000; monitor samples: 433
+Job makespan: 43.354 s
+Recorded elapsed time: 43.354 s
+Throughput: 23.07 tasks/s
+
+Wait: mean 6132.48 ms; median 2729.78 ms; p95 21633.15 ms; max 22360.52 ms
+Mean execution: 194.48 ms
+Mean turnaround: 6326.96 ms
+Sampled peaks: 310 pending; 7 running; 100 budget units reserved
+
+Class  Tasks  Actual mix  Mean wait (ms)  p95 wait (ms)  Mean turnaround (ms)
+  Cpu    325       32.5%        14269.17       21960.79              14476.33
+   Io    675       67.5%         2214.82        3181.21               2403.19
+
+Worker  Tasks  Execution (ms)  Occupancy
+     1    132        24363.71      56.2%
+     2    123        25876.19      59.7%
+     3    140        23230.10      53.6%
+     4    127        24065.35      55.5%
+     5    122        22606.06      52.1%
+     6    117        25945.56      59.8%
+     7    112        25666.52      59.2%
+     8    127        22726.72      52.4%
+
+Load while tasks arrive (what the workload asks for)
+  Arrival rate 47.8 tasks/s (mean gap 20.9 ms); mean execution 194.5 ms
+  Worker slots needed on average: 9.3 of 8 (116%)
+  Budget needed on average: 173.3 of 100 (173%)
+  If these average rates persist, incoming work exceeds aggregate capacity.
+  Packing, dispatch order and bursts can still create queues; these estimates omit pre-start reservations.
+
+Waiting-state estimates (first recorded arrival to last recorded finish)
+  Classifications use executing-task costs; dispatch and pre-start reservations are unobserved.
+  State                                                      Time  Non-exec worker-s
+  Nothing awaiting start                                       0.6%         0.0
+  All workers executing                                        0.0%         0.0
+  No waiting task fits execution-only budget                  97.8%       148.8
+  Possible head-of-line block: a later task fits               1.3%         1.2
+  Oldest task fits; dispatch state unknown                     0.4%         0.7
+  Non-exec worker-s = workers without recorded execution x time while any task awaited start.
+  This can include reserved workers; it is not a measure of recoverable time or scheduler speedup.
+
+Final snapshot: arrived 1000, dispatched 1000, started 1000, completed 1000
+Remaining: pending 0, assigned 0, running 0, slots 0, budget 0
+
+Wait = arrival to start. Turnaround = arrival to finish.
+Occupancy = summed execution intervals / recorded elapsed time; not OS CPU utilization.
+Monitor peaks are sampled and may miss short-lived peaks. Step lines connect snapshots.
+Io and Cpu are scheduling classes; both perform CPU work.
+Jobs can start and finish in a different order than they were dispatched.
