@@ -77,8 +77,31 @@ Selects the oldest job that fits the available capacity to skip jobs that cannot
 **Iteration 3** Further Optimization
 Selects the longest duration job from all that fit.
 
-**Final Results Comparison**
+# 2.3 Testing Results
 
+## Iteration 0 (Original Program)
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_0/analytics/bottlenecks.png)
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_0/analytics/overview.png)
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_0/analytics/tasks.png)
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_0/analytics/workers.png)
+
+## Iteration 1
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_1/analytics/bottlenecks.png)
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_1/analytics/overview.png)
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_1/analytics/tasks.png)
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_1/analytics/workers.png)
+
+## Iteration 2
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_2/analytics/bottlenecks.png)
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_2/analytics/overview.png)
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_2/analytics/tasks.png)
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_2/analytics/workers.png)
+
+## Iteration 3
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_3/analytics/bottlenecks.png)
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_3/analytics/overview.png)
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_3/analytics/tasks.png)
+![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_3/analytics/workers.png)
 
 # 3 Share with Two Peers
 // Share how you put together steps 1 and 2 including incomplete work with two or three classmates receiving their accounts of their own process. 
