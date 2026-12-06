@@ -79,17 +79,125 @@ Selects the longest duration job from all that fit.
 
 # 2.3 Testing Results
 
-## Iteration 0 (Original Program)
+## Iteration 0 Test Pictures(Original Program)
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_0/analytics/bottlenecks.png)
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_0/analytics/overview.png)
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_0/analytics/tasks.png)
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_0/analytics/workers.png)
 
-## Iteration 1
+## Iteration 0 Test TXT Summary (Original Program)
+Run: iteration_0
+Chart reference limits: 8 workers; budget 100
+Completed task records: 1000; monitor samples: 415
+Job makespan: 41.616 s
+Recorded elapsed time: 41.616 s
+Throughput: 24.03 tasks/s
+
+Wait: mean 10975.38 ms; median 10412.23 ms; p95 20645.29 ms; max 21551.00 ms
+Mean execution: 208.87 ms
+Mean turnaround: 11184.25 ms
+Sampled peaks: 527 pending; 8 running; 100 budget units reserved
+
+Class  Tasks  Actual mix  Mean wait (ms)  p95 wait (ms)  Mean turnaround (ms)
+  Cpu    303       30.3%        11294.10       20450.20              11500.72
+   Io    697       69.7%        10836.83       20703.15              11046.68
+
+Worker  Tasks  Execution (ms)  Occupancy
+     1    133        26897.68      64.6%
+     2    124        25800.98      62.0%
+     3    127        25487.39      61.2%
+     4    129        25428.31      61.1%
+     5    119        25898.13      62.2%
+     6    124        25989.91      62.5%
+     7    118        27949.52      67.2%
+     8    126        25418.94      61.1%
+
+Load while tasks arrive (what the workload asks for)
+  Arrival rate 50.8 tasks/s (mean gap 19.7 ms); mean execution 208.9 ms
+  Worker slots needed on average: 10.6 of 8 (133%)
+  Budget needed on average: 185.4 of 100 (185%)
+  If these average rates persist, incoming work exceeds aggregate capacity.
+  Packing, dispatch order and bursts can still create queues; these estimates omit pre-start reservations.
+
+Waiting-state estimates (first recorded arrival to last recorded finish)
+  Classifications use executing-task costs; dispatch and pre-start reservations are unobserved.
+  State                                                      Time  Non-exec worker-s
+  Nothing awaiting start                                       1.3%         0.0
+  All workers executing                                        4.1%         0.0
+  No waiting task fits execution-only budget                  46.5%        42.6
+  Possible head-of-line block: a later task fits              45.6%        74.8
+  Oldest task fits; dispatch state unknown                     2.5%         3.5
+  Non-exec worker-s = workers without recorded execution x time while any task awaited start.
+  This can include reserved workers; it is not a measure of recoverable time or scheduler speedup.
+
+Final snapshot: arrived 1000, dispatched 1000, started 1000, completed 1000
+Remaining: pending 0, assigned 0, running 0, slots 0, budget 0
+
+Wait = arrival to start. Turnaround = arrival to finish.
+Occupancy = summed execution intervals / recorded elapsed time; not OS CPU utilization.
+Monitor peaks are sampled and may miss short-lived peaks. Step lines connect snapshots.
+Io and Cpu are scheduling classes; both perform CPU work.
+Jobs can start and finish in a different order than they were dispatched.
+
+## Iteration 1 Test Pictures
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_1/analytics/bottlenecks.png)
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_1/analytics/overview.png)
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_1/analytics/tasks.png)
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_1/analytics/workers.png)
+
+## Iteration 1 Test TXT Summary
+Run: iteration_1
+Chart reference limits: 8 workers; budget 100
+Completed task records: 1000; monitor samples: 1953
+Job makespan: 195.704 s
+Recorded elapsed time: 195.704 s
+Throughput: 5.11 tasks/s
+
+Wait: mean 83798.24 ms; median 84239.85 ms; p95 166412.89 ms; max 175514.88 ms
+Mean execution: 195.64 ms
+Mean turnaround: 83993.88 ms
+Sampled peaks: 876 pending; 1 running; 35 budget units reserved
+
+Class  Tasks  Actual mix  Mean wait (ms)  p95 wait (ms)  Mean turnaround (ms)
+  Cpu    273       27.3%        85702.78      165402.73              85904.63
+   Io    727       72.7%        83083.06      167163.83              83276.36
+
+Worker  Tasks  Execution (ms)  Occupancy
+     1     91        17460.44       8.9%
+     2    130        25883.82      13.2%
+     3    218        46005.13      23.5%
+     4    100        18894.13       9.7%
+     5    119        26403.86      13.5%
+     6    120        21020.92      10.7%
+     7     92        16517.47       8.4%
+     8    130        23453.37      12.0%
+
+Load while tasks arrive (what the workload asks for)
+  Arrival rate 49.6 tasks/s (mean gap 20.2 ms); mean execution 195.6 ms
+  Worker slots needed on average: 9.7 of 8 (121%)
+  Budget needed on average: 165.4 of 100 (165%)
+  If these average rates persist, incoming work exceeds aggregate capacity.
+  Packing, dispatch order and bursts can still create queues; these estimates omit pre-start reservations.
+
+Waiting-state estimates (first recorded arrival to last recorded finish)
+  Classifications use executing-task costs; dispatch and pre-start reservations are unobserved.
+  State                                                      Time  Non-exec worker-s
+  Nothing awaiting start                                       0.1%         0.0
+  All workers executing                                        0.0%         0.0
+  No waiting task fits execution-only budget                   0.0%         0.0
+  Possible head-of-line block: a later task fits               0.0%         0.0
+  Oldest task fits; dispatch state unknown                    99.9%      1369.3
+  Non-exec worker-s = workers without recorded execution x time while any task awaited start.
+  This can include reserved workers; it is not a measure of recoverable time or scheduler speedup.
+
+Final snapshot: arrived 1000, dispatched 1000, started 1000, completed 1000
+Remaining: pending 0, assigned 0, running 0, slots 0, budget 0
+
+Wait = arrival to start. Turnaround = arrival to finish.
+Occupancy = summed execution intervals / recorded elapsed time; not OS CPU utilization.
+Monitor peaks are sampled and may miss short-lived peaks. Step lines connect snapshots.
+Io and Cpu are scheduling classes; both perform CPU work.
+Jobs can start and finish in a different order than they were dispatched.
 
 ## Iteration 2
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_2/analytics/bottlenecks.png)
@@ -97,11 +205,119 @@ Selects the longest duration job from all that fit.
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_2/analytics/tasks.png)
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_2/analytics/workers.png)
 
+## Iteration 2 Test TXT Summary
+Run: iteration_2
+Chart reference limits: 8 workers; budget 100
+Completed task records: 1000; monitor samples: 433
+Job makespan: 43.354 s
+Recorded elapsed time: 43.354 s
+Throughput: 23.07 tasks/s
+
+Wait: mean 6132.48 ms; median 2729.78 ms; p95 21633.15 ms; max 22360.52 ms
+Mean execution: 194.48 ms
+Mean turnaround: 6326.96 ms
+Sampled peaks: 310 pending; 7 running; 100 budget units reserved
+
+Class  Tasks  Actual mix  Mean wait (ms)  p95 wait (ms)  Mean turnaround (ms)
+  Cpu    325       32.5%        14269.17       21960.79              14476.33
+   Io    675       67.5%         2214.82        3181.21               2403.19
+
+Worker  Tasks  Execution (ms)  Occupancy
+     1    132        24363.71      56.2%
+     2    123        25876.19      59.7%
+     3    140        23230.10      53.6%
+     4    127        24065.35      55.5%
+     5    122        22606.06      52.1%
+     6    117        25945.56      59.8%
+     7    112        25666.52      59.2%
+     8    127        22726.72      52.4%
+
+Load while tasks arrive (what the workload asks for)
+  Arrival rate 47.8 tasks/s (mean gap 20.9 ms); mean execution 194.5 ms
+  Worker slots needed on average: 9.3 of 8 (116%)
+  Budget needed on average: 173.3 of 100 (173%)
+  If these average rates persist, incoming work exceeds aggregate capacity.
+  Packing, dispatch order and bursts can still create queues; these estimates omit pre-start reservations.
+
+Waiting-state estimates (first recorded arrival to last recorded finish)
+  Classifications use executing-task costs; dispatch and pre-start reservations are unobserved.
+  State                                                      Time  Non-exec worker-s
+  Nothing awaiting start                                       0.6%         0.0
+  All workers executing                                        0.0%         0.0
+  No waiting task fits execution-only budget                  97.8%       148.8
+  Possible head-of-line block: a later task fits               1.3%         1.2
+  Oldest task fits; dispatch state unknown                     0.4%         0.7
+  Non-exec worker-s = workers without recorded execution x time while any task awaited start.
+  This can include reserved workers; it is not a measure of recoverable time or scheduler speedup.
+
+Final snapshot: arrived 1000, dispatched 1000, started 1000, completed 1000
+Remaining: pending 0, assigned 0, running 0, slots 0, budget 0
+
+Wait = arrival to start. Turnaround = arrival to finish.
+Occupancy = summed execution intervals / recorded elapsed time; not OS CPU utilization.
+Monitor peaks are sampled and may miss short-lived peaks. Step lines connect snapshots.
+Io and Cpu are scheduling classes; both perform CPU work.
+Jobs can start and finish in a different order than they were dispatched.
+
 ## Iteration 3
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_3/analytics/bottlenecks.png)
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_3/analytics/overview.png)
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_3/analytics/tasks.png)
 ![image alt](https://github.com/evili11/rust_concurrency_final/blob/729192decffbd5c59ca82acc4dfcbf21811528f2/runs/iteration_3/analytics/workers.png)
+
+## Iteration 3 Test TXT Summary
+Run: iteration_3
+Chart reference limits: 8 workers; budget 100
+Completed task records: 1000; monitor samples: 402
+Job makespan: 40.264 s
+Recorded elapsed time: 40.265 s
+Throughput: 24.84 tasks/s
+
+Wait: mean 9975.03 ms; median 5829.94 ms; p95 32378.56 ms; max 38899.26 ms
+Mean execution: 199.68 ms
+Mean turnaround: 10174.71 ms
+Sampled peaks: 553 pending; 8 running; 100 budget units reserved
+
+Class  Tasks  Actual mix  Mean wait (ms)  p95 wait (ms)  Mean turnaround (ms)
+  Cpu    291       29.1%        22860.38       37101.57              23049.25
+   Io    709       70.9%         4686.40       19269.73               4890.52
+
+Worker  Tasks  Execution (ms)  Occupancy
+     1    124        25359.32      63.0%
+     2    122        25073.77      62.3%
+     3    127        24100.15      59.9%
+     4    129        25344.95      62.9%
+     5    113        25776.56      64.0%
+     6    122        24764.19      61.5%
+     7    134        25382.77      63.0%
+     8    129        23874.61      59.3%
+
+Load while tasks arrive (what the workload asks for)
+  Arrival rate 51.3 tasks/s (mean gap 19.5 ms); mean execution 199.7 ms
+  Worker slots needed on average: 10.2 of 8 (128%)
+  Budget needed on average: 173.0 of 100 (173%)
+  If these average rates persist, incoming work exceeds aggregate capacity.
+  Packing, dispatch order and bursts can still create queues; these estimates omit pre-start reservations.
+
+Waiting-state estimates (first recorded arrival to last recorded finish)
+  Classifications use executing-task costs; dispatch and pre-start reservations are unobserved.
+  State                                                      Time  Non-exec worker-s
+  Nothing awaiting start                                       0.1%         0.0
+  All workers executing                                       11.4%         0.0
+  No waiting task fits execution-only budget                  86.5%       119.5
+  Possible head-of-line block: a later task fits               1.6%         1.7
+  Oldest task fits; dispatch state unknown                     0.5%         1.0
+  Non-exec worker-s = workers without recorded execution x time while any task awaited start.
+  This can include reserved workers; it is not a measure of recoverable time or scheduler speedup.
+
+Final snapshot: arrived 1000, dispatched 1000, started 1000, completed 1000
+Remaining: pending 0, assigned 0, running 0, slots 0, budget 0
+
+Wait = arrival to start. Turnaround = arrival to finish.
+Occupancy = summed execution intervals / recorded elapsed time; not OS CPU utilization.
+Monitor peaks are sampled and may miss short-lived peaks. Step lines connect snapshots.
+Io and Cpu are scheduling classes; both perform CPU work.
+Jobs can start and finish in a different order than they were dispatched.
 
 # 3 Share with Two Peers
 // Share how you put together steps 1 and 2 including incomplete work with two or three classmates receiving their accounts of their own process. 
